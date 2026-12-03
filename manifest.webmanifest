@@ -1,6 +1,6 @@
 {
-  "name": "كتالوج العقل — دليل عملي للانتباه والذاكرة والقرارات",
-  "short_name": "كتالوج العقل",
+  "name": "Mind Catalog",
+  "short_name": "Mind Catalog",
   "description": "تطبيق عربي عملي للانتباه والذاكرة والتعلم والقرارات والعادات، مستوحى من كتاب عقلك بالكتالوج من MindFrames.",
   "lang": "ar",
   "dir": "rtl",
@@ -11,8 +11,23 @@
   "background_color": "#faf6ef",
   "theme_color": "#101a2a",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
