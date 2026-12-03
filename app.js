@@ -91,7 +91,7 @@ function viewHome() {
       <div class="grid">` + list.map(c => {
       const d = chDone(c), t = c.ex.length, pc = t ? d / t * 100 : 0;
       return `<div class="card tap ch-card" onclick="location.hash='#/chapter/${c.id}'">
-        <div class="num">${c.n}</div>
+        <div class="num p${part.id}">${c.n}</div>
         <div class="ch-body"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
         <div class="bar"><i style="width:${pc}%"></i></div></div>
         <div class="pill ${d ? 'gold' : 'grey'}">${d}/${t}</div>
@@ -253,7 +253,7 @@ function viewMe() {
     <div class="section-title"><h2>التذكير اليومي</h2></div>
     <div class="card">
       <p class="muted" style="margin:0 0 12px;font-size:12.5px">تنبيه واحد في اليوم بتمرين النهارده. التطبيق مفتوح: بيجي في الوقت اللي تختاره. التطبيق مقفول: المتصفح هو اللي بيحدد الوقت، وممكن يتأخر، فالأفضل تثبّته على الشاشة وتفتحه كل يوم.</p>
-      <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800"><input type="checkbox" id="remOn" ${REM.on ? 'checked' : ''} style="width:20px;height:20px;accent-color:#6b5bf0"> تنبيه يومي</label>
+      <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800"><input type="checkbox" id="remOn" ${REM.on ? 'checked' : ''} style="width:20px;height:20px;accent-color:#7a6dd8"> تنبيه يومي</label>
       <label class="fld">وقت التنبيه</label>
       <input type="time" id="remTime" value="${esc(REM.time || '20:00')}">
       <p class="muted small" id="remMsg" style="margin-top:8px">${REM.on ? 'التنبيه مفعّل الساعة ' + esc(REM.time || '20:00') + '.' : 'التنبيه مقفول.'}</p>
@@ -837,7 +837,7 @@ async function shareProgress() {
   cv.width = 1080; cv.height = 1350;
   const x = cv.getContext('2d');
   const g = x.createLinearGradient(0, 0, 1080, 1350);
-  g.addColorStop(0, '#7b5cff'); g.addColorStop(1, '#19c8ff');
+  g.addColorStop(0, '#8a72e6'); g.addColorStop(1, '#45aedd');
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
   x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(960, 180, 300, 0, 7); x.fill();
   x.fillStyle = 'rgba(255,255,255,.10)'; x.beginPath(); x.arc(90, 1180, 260, 0, 7); x.fill();
