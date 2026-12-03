@@ -1,4 +1,4 @@
-const CACHE = 'mind-catalog-v16';
+const CACHE = 'mind-catalog-v17';
 const ASSETS = ['./', './index.html', './app.js', './content.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './cairo-arabic.woff2', './cairo-latin.woff2'];
