@@ -196,6 +196,7 @@ a{color:var(--accent)}
   --line:#e4e5f0; --gold:#f0914a; --gold-soft:#fdf0e4;
   --accent:#7a6dd8; --accent-soft:#efedfa; --danger:#d95f63;
   --shadow:0 10px 30px rgba(96,80,170,.10); --radius:22px;
+  --p1:#8a72e6; --p2:#45aedd; --p3:#43b18a; --p4:#e8a24f;
 }
 html[data-theme="dark"]{
   --grad-1:#a493e6; --grad-2:#63c2e2;
@@ -203,6 +204,7 @@ html[data-theme="dark"]{
   --line:#28325a; --gold:#f2ab6f; --gold-soft:#2c231b;
   --accent:#a897e0; --accent-soft:#1e1c3c; --danger:#e28484;
   --shadow:0 14px 38px rgba(0,0,0,.45);
+  --p1:#a493e6; --p2:#63c2e2; --p3:#5cc49c; --p4:#f2ab6f;
 }
 body{background:var(--bg)}
 body::before{
@@ -243,6 +245,10 @@ html[data-theme="dark"] .hero{box-shadow:0 16px 44px color-mix(in srgb,var(--gra
 .hero .ring svg circle:last-child{stroke:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
 .num{background:linear-gradient(150deg,var(--grad-1),var(--grad-2));color:#fff;
   box-shadow:0 8px 18px color-mix(in srgb,var(--grad-1) 30%, transparent)}
+.num.p1{background:linear-gradient(150deg,var(--p1),color-mix(in srgb,var(--p1) 76%,#2a2440))}
+.num.p2{background:linear-gradient(150deg,var(--p2),color-mix(in srgb,var(--p2) 76%,#1e3040))}
+.num.p3{background:linear-gradient(150deg,var(--p3),color-mix(in srgb,var(--p3) 76%,#1e3a2f))}
+.num.p4{background:linear-gradient(150deg,var(--p4),color-mix(in srgb,var(--p4) 76%,#3a2a1a))}
 html[data-theme="dark"] .num{background:linear-gradient(150deg,var(--grad-1),var(--grad-2));color:#0a0f1e}
 .bar{height:8px}
 .bar i{background:linear-gradient(90deg,var(--grad-1),var(--grad-2))}
@@ -332,6 +338,7 @@ body.print-view{padding-bottom:20px}
   <div><a href="#/guide">الدليل</a> · <a href="#/about">عن التطبيق والحقوق</a></div>
   <div class="credit">النسخة 1.7</div>
   <div dir="ltr">Fr.Charbel Sameer</div>
+  <div dir="ltr">Mind Catalog</div>
 </footer>
 <nav class="tabs" id="tabs">
   <a href="#/home" data-tab="home"><span class="ic">🏠</span>الرئيسية</a>
