@@ -38,15 +38,18 @@ function toggleEx(id) {
   LS.set('p', P);
   render();
 }
-function ring(pct, size) {
-  const r = (size || 88) / 2 - 7, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
-  return `<div class="ring" style="width:${size || 88}px;height:${size || 88}px">
-    <svg width="${size || 88}" height="${size || 88}">
-      <circle cx="${(size || 88) / 2}" cy="${(size || 88) / 2}" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="7"/>
-      <circle cx="${(size || 88) / 2}" cy="${(size || 88) / 2}" r="${r}" fill="none" stroke="var(--gold)" stroke-width="7"
+function ring(pct, size, sw, label) {
+  size = size || 88; sw = sw || 7;
+  const r = size / 2 - sw / 2, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+  const fs = size < 70 ? Math.max(10, Math.round(size * 0.27)) : 19;
+  return `<div class="ring" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--bg2)" stroke-width="${sw}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--gold)" stroke-width="${sw}"
         stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" style="transition:stroke-dashoffset .5s"/>
-    </svg><div class="val">${Math.round(pct)}%</div></div>`;
+    </svg><div class="val" style="font-size:${fs}px">${label != null ? label : Math.round(pct) + '%'}</div></div>`;
 }
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /* ---------- Home ---------- */
@@ -93,7 +96,7 @@ function viewHome() {
       return `<div class="card tap ch-card" onclick="location.hash='#/chapter/${c.id}'">
         <div class="num p${part.id}">${c.n}</div>
         <div class="ch-body"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
-        <div class="bar"><i style="width:${pc}%"></i></div></div>
+        </div>${ring(pc, 46, 5)}
         <div class="pill ${d ? 'gold' : 'grey'}">${d}/${t}</div>
       </div>`;
     }).join('') + `</div>`;
@@ -145,7 +148,7 @@ function viewChapter(id) {
       </div>
       <h1 style="font-size:21px;font-weight:800;margin:10px 0 4px">${esc(c.title)}</h1>
       <p class="muted" style="margin:0">${esc(c.sub)}</p>
-      <div class="bar" style="margin-top:12px"><i style="width:${t ? d / t * 100 : 0}%"></i></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:12px">${ring(t ? d / t * 100 : 0, 64, 6)}<span class="muted" style="font-size:13px">${d} من ${t} تمرين</span></div>
     </div>
     <div class="section-title"><h2>الفكرة</h2></div>
     <div class="card">${esc(c.intro)}</div>
@@ -176,7 +179,7 @@ function viewPlan() {
   return `<div class="card">
       <h1 style="font-size:19px;font-weight:800">خطة 42 يوم</h1>
       <p class="muted" style="margin:6px 0 12px">تمرين واحد كل يوم. لو فوّت يوم، كمّل من غير لوم. الخطة ترتيب مقترح، مش امتحان.</p>
-      <div class="bar"><i style="width:${doneN / PLAN.length * 100}%"></i></div>
+      <div style="display:flex;justify-content:center;margin:4px 0 6px">${ring(doneN / PLAN.length * 100, 84, 8)}</div>
       <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px" class="muted">
         <span>${doneN} من ${PLAN.length} يوم</span><span>${dayIdx ? 'إنت في اليوم ' + dayIdx : 'لم تبدأ بعد'}</span></div>
       ${!START ? `<button class="btn gold" id="startPlan" style="margin-top:12px">ابدأ الخطة النهارده</button>` : ''}
@@ -217,9 +220,8 @@ function viewMe() {
   const parts = PARTS.map(p => {
     const list = CH.filter(c => c.part === p.id);
     const d = list.reduce((a, c) => a + chDone(c), 0), t = list.reduce((a, c) => a + c.ex.length, 0);
-    return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px">
-      <b>${esc(p.title)}</b><span class="muted">${d}/${t}</span></div>
-      <div class="bar"><i style="width:${t ? d / t * 100 : 0}%"></i></div></div>`;
+    return `<div style="margin-bottom:14px;display:flex;align-items:center;gap:12px">${ring(t ? d / t * 100 : 0, 50, 5)}<div style="flex:1;display:flex;justify-content:space-between;font-size:13px">
+      <b>${esc(p.title)}</b><span class="muted">${d}/${t}</span></div></div>`;
   }).join('');
   let testBlock = '';
   const tscores = testScores();
@@ -507,16 +509,13 @@ function weekChart() {
     }
     weeks.push(n);
   }
-  const max = Math.max.apply(null, weeks.concat([1]));
   const bars = weeks.map(function (n, i) {
-    const h = Math.round(n / max * 88);
-    return '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px">' +
-      '<div style="width:100%;height:' + Math.max(6, h) + 'px;border-radius:8px;background:linear-gradient(180deg,var(--grad-1),var(--grad-2));opacity:' + (0.45 + 0.55 * (n / max)) + '"></div>' +
-      '<small style="font-size:10px;color:var(--muted)">' + (i === 7 ? 'هذا' : i + 1) + '</small></div>';
+    return '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">' + ring(n / 7 * 100, 58, 6, n) +
+      '<small style="font-size:10.5px;color:var(--muted)">' + (i === 7 ? 'هذا الأسبوع' : 'أسبوع ' + (i + 1)) + '</small></div>';
   }).join('');
   const total = weeks.reduce(function (a, b) { return a + b; }, 0);
-  return '<div style="display:flex;align-items:flex-end;gap:6px;height:118px">' + bars + '</div>' +
-    '<p class="muted" style="margin:10px 0 0;font-size:12.5px">' + total + ' يوم نشاط في آخر 8 أسابيع. العمود بيطول لما تعمل تمرين في اليوم.</p>';
+  return '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;justify-items:center">' + bars + '</div>' +
+    '<p class="muted" style="margin:10px 0 0;font-size:12.5px">' + total + ' يوم نشاط في آخر 8 أسابيع. الرقم جوه الدايرة هو عدد أيام النشاط في الأسبوع من 7.</p>';
 }
 
 /* SW-readable config: the service worker checks the on flag and the day's task here. */
