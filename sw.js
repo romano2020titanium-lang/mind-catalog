@@ -1,5 +1,5 @@
-const CACHE = 'mind-catalog-v17';
-const ASSETS = ['./', './index.html', './app.js', './content.js', './manifest.webmanifest',
+const CACHE = 'mind-catalog-v18';
+const ASSETS = ['./', './index.html', './app.js', './content.js', './manifest.webmanifest', './privacy.html',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './cairo-arabic.woff2', './cairo-latin.woff2'];
 self.addEventListener('install', e => {
